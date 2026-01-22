@@ -29,11 +29,11 @@ dev-permission分支：
 
 ```bash
   如果对您对此项目有兴趣，可以点 "Star" 支持一下 谢谢！ ^_^
-  
+
   或者您可以 "follow" 一下，我会不断开源更多的有趣的项目
-  
+
   开发环境 windows 64 、nodejs 6.11.0
-  
+
   如有问题请直接在 Issues 中提，或者您发现问题并有非常好的解决方案，欢迎 PR
 ```
 
@@ -123,3 +123,9 @@ editor：只有被赋予权限的页面和按钮才可以看到；
 欢迎添加群主微信和qq群答疑：
 
 ![image](https://github.com/wdlhao/vue2-element-touzi-admin/blob/dev-permission/src/assets/img/qcode.jpg)
+
+.3704670284688232:5a9c953aecc2417f671ecdc8aad65de4_6971e58f4ddce8eb05d3ff2f.6971e5ce4ddce8eb05d3ff33.6971e5cef67c9600ae84ce6a:Trae CN.T(2026/1/22 16:54:38)
+
+通过一次或多次手动同意运行命令行
+· Remove-Item -Path node_modules
+因多次重试降级版本和安装依赖可能会需要比较多的时间
