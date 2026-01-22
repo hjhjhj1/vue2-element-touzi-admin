@@ -29,11 +29,11 @@ dev-permission分支：
 
 ```bash
   如果对您对此项目有兴趣，可以点 "Star" 支持一下 谢谢！ ^_^
-  
+
   或者您可以 "follow" 一下，我会不断开源更多的有趣的项目
-  
+
   开发环境 windows 64 、nodejs 6.11.0
-  
+
   如有问题请直接在 Issues 中提，或者您发现问题并有非常好的解决方案，欢迎 PR
 ```
 
@@ -123,3 +123,13 @@ editor：只有被赋予权限的页面和按钮才可以看到；
 欢迎添加群主微信和qq群答疑：
 
 ![image](https://github.com/wdlhao/vue2-element-touzi-admin/blob/dev-permission/src/assets/img/qcode.jpg)
+
+.3704670284688232:77f3647f2295bd354b5f5a42c1cd6df4_6971e0014ddce8eb05d3fee3.6971e0144ddce8eb05d3fee7.6971e014b636b22615d9cead:Trae CN.T(2026/1/22 16:30:12)
+
+通过手动同意运行命令行
+· Remove-Item -Path node_modules
+解决了以下问题：
+1. 依赖安装问题 ：首先安装了项目所需的依赖包
+2. webpack配置错误 ：项目使用的Vue CLI 3.11.0与webpack 5插件不兼容
+3. 依赖版本冲突 ：将开发依赖降级到与Vue CLI 3.11.0兼容的版本
+4. 缺少必要依赖 ：安装了缺失的webpack和cache-loader包

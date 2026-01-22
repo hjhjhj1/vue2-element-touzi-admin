@@ -1,7 +1,5 @@
 
-const TerserPlugin = require('terser-webpack-plugin')  // 用于在生成环境剔除debuger和console
-const CompressionPlugin = require("compression-webpack-plugin"); // gzip压缩,优化http请求,提高加载速度
-const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin // 代码分析工具 
+const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin // 代码分析工具
 const path = require('path');
 const resolve = dir => {
   return path.join(__dirname, dir);
@@ -52,7 +50,7 @@ module.exports = {
     host: '0.0.0.0',
     port: 8808
     // 由于本项目数据通过easy-mock和mockjs模拟，不存在跨域问题，无需配置代理;
-    // proxy: { 
+    // proxy: {
     //   '/v2': {
     //       target: target,
     //       changeOrigin: true
@@ -77,18 +75,18 @@ module.exports = {
     // 分割代码
     config.optimization.splitChunks({
         chunks: 'all'
-    })    
-    // 对图片进行压缩处理
-    config.module
-    .rule('images')
-    .use('image-webpack-loader')
-    .loader('image-webpack-loader')
-    .options({
-        disable: true, // webpack@2.x and newer
-        quality: '65-80',
-        speed: 4
     })
-    .end()
+    // 对图片进行压缩处理
+    // config.module
+    // .rule('images')
+    // .use('image-webpack-loader')
+    // .loader('image-webpack-loader')
+    // .options({
+    //     disable: true, // webpack@2.x and newer
+    //     quality: '65-80',
+    //     speed: 4
+    // })
+    // .end()
     // 项目文件大小分析
     config.plugin('webpack-bundle-analyzer')
     .use(new BundleAnalyzerPlugin({
@@ -127,7 +125,8 @@ module.exports = {
         'js-cookie':'Cookies'
       }
       // 去除console来减少文件大小，效果同'UglifyJsPlugin'
-      new TerserPlugin({
+      const TerserPlugin = require('terser-webpack-plugin')  // 用于在生成环境剔除debuger和console
+      config.plugins.push(new TerserPlugin({
         cache: true,
         parallel: true,
         sourceMap: true, // Must be set to true if using source-maps in production
@@ -139,11 +138,12 @@ module.exports = {
             pure_funcs: ['console.log']
           }
         }
-      })
+      }))
       // 开启gzip压缩
+      const CompressionPlugin = require("compression-webpack-plugin"); // gzip压缩,优化http请求,提高加载速度
       config.plugins.push(new CompressionPlugin({
         algorithm: 'gzip',
-        test: new RegExp("\\.(" + ["js", "css"].join("|") + ")$"), // 匹配文件扩展名
+        test: new RegExp(`\\.(${['js', 'css'].join('|')})$`), // 匹配文件扩展名
         // threshold: 10240, // 对超过10k的数据进行压缩
         threshold: 5120, // 对超过5k的数据进行压缩
         minRatio: 0.8,
