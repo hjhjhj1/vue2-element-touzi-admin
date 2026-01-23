@@ -14,7 +14,7 @@
 </template>
 
 <script>
-    import echarts from 'echarts';
+    import * as echarts from 'echarts';
     import '../../../node_modules/echarts/theme/vintage.js';
 
     export default {
