@@ -1,3 +1,18 @@
+修复报错
+vue.runtime.esm.js:4625  [Vue warn]: Error in nextTick: "TypeError: Cannot read properties of undefined (reading 'registerTheme')"
+
+found in
+原因是 ECharts 5.x 版本不再支持默认导入方式，而项目中使用的是 ECharts 5.4.0 版本。在 ECharts 5.x 中，正确的导入方式应该是使用命名空间导入 import * as echarts from 'echarts' ，而不是默认导入 import echarts from 'echarts' 。
+修改了所有使用 echarts 的文件，将导入方式从默认导入改为命名空间导入：
+1. src/components/echarts/pieChart.vue
+2. src/components/echarts/barChart.vue
+3. src/components/echarts/lineChart.vue
+4. src/page/index/index.vue
+5. src/page/fundData/incomePayPosition.vue
+6. src/page/fundData/typePosition.vue
+7. src/page/fundData/fundPosition.vue
+8. src/components/echarts/orderSource.vue
+9. src/components/echarts/radarChart.vue
 <b>小爱Admin</b>
 
 **A magical vue element touzi admin.**
@@ -29,11 +44,11 @@ dev-permission分支：
 
 ```bash
   如果对您对此项目有兴趣，可以点 "Star" 支持一下 谢谢！ ^_^
-  
+
   或者您可以 "follow" 一下，我会不断开源更多的有趣的项目
-  
+
   开发环境 windows 64 、nodejs 6.11.0
-  
+
   如有问题请直接在 Issues 中提，或者您发现问题并有非常好的解决方案，欢迎 PR
 ```
 
