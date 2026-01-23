@@ -3,9 +3,9 @@
 </template>
 
 <script>
-    import echarts from 'echarts'
-    import echartsTheme from "cps/echarts/theme/westeros.json";
-    
+    import * as echarts from 'echarts'
+    import echartsTheme from "./theme/westeros.json";
+
     export default {
         name:'radarChart',
         data(){
