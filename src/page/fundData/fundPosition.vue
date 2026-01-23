@@ -7,7 +7,7 @@
 </template>
 
 <script>
-    import echarts from 'echarts'
+    import * as echarts from 'echarts'
     import '@/assets/echarts/china.js';
     import '@/assets/echarts/roma.min.js';
 
